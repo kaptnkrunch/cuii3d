@@ -52,14 +52,12 @@ enum AppStatus {
     Uninitialized,
     Loading,
     Ready,
-    Error(String),
 }
 
 struct AppRunner {
     window: Option<Arc<Window>>,
     app: Option<cuii3d_client::client_app::ClientApp>,
     status: AppStatus,
-    init_rx: Option<tokio::sync::oneshot::Receiver<cuii3d_client::client_app::ClientApp>>,
     net_event_rx:
         Option<tokio::sync::mpsc::Receiver<cuii3d_net::client::tcp_client::ClientEvent>>,
     server_addr: String,
@@ -195,7 +193,6 @@ fn run_client_v2(
         window: None,
         app: None,
         status: AppStatus::Uninitialized,
-        init_rx: None,
         net_event_rx: None,
         server_addr: server_addr.to_string(),
         rt_handle,

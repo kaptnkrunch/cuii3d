@@ -36,7 +36,7 @@ impl GameBindings {
             let x: f32 = pos.get("x").unwrap_or(0.0);
             let y: f32 = pos.get("y").unwrap_or(0.0);
             let z: f32 = pos.get("z").unwrap_or(0.0);
-            let mut state = 54321u64;
+            let state = 54321u64;
             let id = rand_range(state, 1000000);
             Ok(crate::lua_table!(lua_ctx => {
                 "id" => id,
@@ -50,7 +50,7 @@ impl GameBindings {
         spawn.set("entity", entity_fn)?;
 
         let npc_fn: Function = lua.create_function(|lua_ctx, (faction, level): (String, u32)| {
-            let mut state = 54321u64;
+            let state = 54321u64;
             let id = rand_range(state, 1000000);
             let hp = level as f32 * 100.0;
             Ok(crate::lua_table!(lua_ctx => {
@@ -76,7 +76,7 @@ impl GameBindings {
             let dx: f32 = dir.get("x").unwrap_or(0.0);
             let dy: f32 = dir.get("y").unwrap_or(0.0);
             let dz: f32 = dir.get("z").unwrap_or(0.0);
-            let mut state = 54321u64;
+            let state = 54321u64;
             let id = rand_range(state, 1000000);
             Ok(crate::lua_table!(lua_ctx => {
                 "id" => id,
@@ -337,19 +337,6 @@ impl GameBindings {
     }
 }
 
-thread_local! {
-    static RNG: std::cell::UnsafeCell<u64> = const { std::cell::UnsafeCell::new(54321) };
-}
-
-fn rand_u32() -> u32 {
-    RNG.with(|s| {
-        let state = unsafe { &mut *s.get() };
-        let next_state = xorshift64(*state);
-        *state = next_state;
-        rand_range(next_state, 1000000)
-    })
-}
-
 fn rand_range(state: u64, max: u32) -> u32 {
     (state % max as u64) as u32
 }
@@ -372,11 +359,4 @@ fn chaos_radius(scaled: f32) -> f32 {
 
 fn chaos_duration_mult(players: u32) -> f32 {
     1.0 + players as f32 * 0.05
-}
-
-fn xorshift64(mut state: u64) -> u64 {
-    state ^= state << 13;
-    state ^= state >> 7;
-    state ^= state << 17;
-    state
 }

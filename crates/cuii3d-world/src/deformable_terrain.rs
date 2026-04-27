@@ -242,7 +242,6 @@ impl DeformBudget {
 
 #[derive(Debug)]
 pub struct DeformLayerManager {
-    config: crate::config::WorldConfig,
     layers: Vec<DeformLayer>,
     command_queue: Vec<DeformCommand>,
     budget: DeformBudget,
@@ -263,7 +262,6 @@ impl DeformLayerManager {
         }
 
         Self {
-            config,
             layers,
             command_queue: Vec::new(),
             budget: DeformBudget::new(1.0),

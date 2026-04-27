@@ -16,7 +16,6 @@ pub struct GlintRenderer {
     pipeline: RenderPipeline,
     pub bind_group_layout: BindGroupLayout,
     pub uniform_buffer: Buffer,
-    bind_group: BindGroup,
 }
 
 impl GlintRenderer {
@@ -110,7 +109,7 @@ impl GlintRenderer {
             view_formats: &[],
         }).create_view(&wgpu::TextureViewDescriptor::default());
 
-        let bind_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
+        let _bind_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some("Glint Bind Group"),
             layout: &layout,
             entries: &[
@@ -124,7 +123,6 @@ impl GlintRenderer {
             pipeline,
             bind_group_layout: layout,
             uniform_buffer,
-            bind_group,
         }
     }
 

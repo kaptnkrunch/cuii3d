@@ -219,7 +219,7 @@ impl RenderBindings {
 
         let color_grading_fn: Function = lua.create_function(|lua_ctx, (r, g, b, lift, gamma, gain, saturation): (f32, f32, f32, f32, f32, f32, f32)| {
             let lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-            let gray = lum + saturation * (r - lum);
+            let _gray = lum + saturation * (r - lum);
             Ok(crate::lua_table!(lua_ctx => {
                 "r" => render_math::color_grade_channel(r, lum, lift, gamma, gain, saturation),
                 "g" => render_math::color_grade_channel(g, lum, lift, gamma, gain, saturation),

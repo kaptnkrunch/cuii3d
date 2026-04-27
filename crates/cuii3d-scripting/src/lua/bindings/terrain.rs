@@ -124,27 +124,4 @@ impl TerrainBindings {
 
         Ok(())
     }
-
-    fn sample_height(x: f32, z: f32) -> f32 {
-        let freq1 = 0.01;
-        let freq2 = 0.03;
-        let freq3 = 0.007;
-
-        let n1 = (x * freq1 + 1.0).sin() * 15.0 + (z * freq1 + 2.0).cos() * 15.0;
-        let n2 = ((x * freq2 + 3.0).sin() * 5.0 + (z * freq2 + 4.0).cos() * 5.0) * 0.5;
-        let n3 = ((x * freq3 + 5.0).sin() * 30.0 + (z * freq3 + 6.0).cos() * 30.0) * 0.3;
-
-        n1 + n2 + n3
-    }
-
-    fn sample_slope(x: f32, z: f32) -> f32 {
-        let eps = 0.5;
-        let h0 = Self::sample_height(x, z);
-        let hx = Self::sample_height(x + eps, z);
-        let hz = Self::sample_height(x, z + eps);
-
-        let dx = (hx - h0) / eps;
-        let dz = (hz - h0) / eps;
-        (dx * dx + dz * dz).sqrt().atan2(1.0)
-    }
 }

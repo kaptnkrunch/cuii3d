@@ -319,11 +319,10 @@ impl CellularAutomaton {
                 LatticeResult::GrowthFailed { reason: "No biomass nearby".to_string() }
             };
             
-             let reward_event = match result {
-LatticeResult::GrowthSuccess { .. } => cuii3d_common::lattice_types::LatticeRewardEvent::CrystalGrown,
-                  LatticeResult::GrowthFailed { .. } => cuii3d_common::lattice_types::LatticeRewardEvent::Starvation,
-                  _ => cuii3d_common::lattice_types::LatticeRewardEvent::ThermalStable,
-             };
+            let reward_event = match result {
+                LatticeResult::GrowthSuccess { .. } => cuii3d_common::lattice_types::LatticeRewardEvent::CrystalGrown,
+                LatticeResult::GrowthFailed { .. } => cuii3d_common::lattice_types::LatticeRewardEvent::Starvation,
+            };
              
              updated_needs.thermal = updated_needs.thermal + cuii3d_math::lattice::calculate_thermal_delta(env.temperature);
              updated_needs.replication = updated_needs.replication + cuii3d_math::lattice::calculate_aggression_delta(env.player_within_range);
