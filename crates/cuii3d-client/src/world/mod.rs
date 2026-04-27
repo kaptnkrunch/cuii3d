@@ -5,7 +5,8 @@ pub use cuii3d_world::deformable_terrain::{
     DEFORM_LAYER_PRIMITIVE_LIMIT, MAX_DEFORM_LAYERS,
 };
 pub use cuii3d_world::terrain::{TerrainChunk, TerrainConfig, TerrainLayer, TerrainManager, TerrainVertex};
-pub use cuii3d_world::noise::{simplex2d, simplex3d, octaves_3d, SimplexNoise};
+pub use cuii3d_math::noise::{simplex2d, simplex3d, octaves_3d};
+pub use cuii3d_world::noise::SimplexNoise;
 
 // These are now provided by L2 crates
 pub use cuii3d_world::foliage::{

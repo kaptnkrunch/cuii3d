@@ -41,17 +41,4 @@ impl SimplexNoise {
     }
 }
 
-/// 3D Simplex-like noise (simplified value noise for terrain)
-pub fn simplex3d(x: f32, y: f32, z: f32) -> f32 {
-    noise::simplex3d(x, y, z)
-}
 
-/// 2D Simplex noise
-pub fn simplex2d(x: f32, y: f32) -> f32 {
-    noise::simplex2d(x, y)
-}
-
-/// Multi-octave 3D noise (fBm)
-pub fn octaves_3d(x: f32, y: f32, z: f32, octaves: u32, persistence: f32, lacunarity: f32) -> f32 {
-    noise::octaves_3d(x, y, z, octaves, persistence, lacunarity)
-}
