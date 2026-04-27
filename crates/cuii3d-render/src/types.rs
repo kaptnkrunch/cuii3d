@@ -3,7 +3,6 @@
 use bytemuck::{Pod, Zeroable};
 use std::sync::Arc;
 use wgpu::Buffer;
-use cuii3d_math::basic;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TonemapCurve {

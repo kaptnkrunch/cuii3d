@@ -12,11 +12,10 @@
 //!
 use std::sync::Arc;
 use wgpu::{
-    BindGroup, BindGroupDescriptor, BindGroupEntry, BindGroupLayout,
-    BindingType, BlendState, ColorTargetState, ColorWrites, CommandEncoder,
+    BindGroup, BindGroupDescriptor, BindGroupEntry, BindGroupLayout, BlendState, ColorTargetState, ColorWrites, CommandEncoder,
     Device, FragmentState, LoadOp, Operations, PrimitiveState,
     PrimitiveTopology, Queue, RenderPassColorAttachment, RenderPassDescriptor, RenderPipeline,
-    RenderPipelineDescriptor, ShaderModule, ShaderStages, TextureFormat, TextureUsages,
+    RenderPipelineDescriptor, ShaderModule, TextureFormat, TextureUsages,
     TextureView, TextureViewDescriptor, VertexState,
 };
 use crate::post_process::utils::{create_post_process_bind_group_layout, create_post_process_pipeline, create_post_process_sampler};

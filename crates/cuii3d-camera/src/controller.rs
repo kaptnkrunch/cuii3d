@@ -9,7 +9,6 @@ use cuii3d_math::geometry::camera::{
     fp_update, fp_forward, fp_right, orbit_update, orbit_eye_position,
 };
 use cuii3d_math::geometry::input::{FpInput, OrbitInput};
-use cuii3d_math::basic;
 use glam::{Mat4, Vec3};
 
 #[derive(Debug, Clone)]

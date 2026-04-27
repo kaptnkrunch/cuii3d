@@ -7,8 +7,7 @@
 
 use bytemuck::{Pod, Zeroable};
 use wgpu::{
-    BindGroup, BindGroupDescriptor, BindGroupEntry, BindGroupLayout,
-    BindingType, Device, RenderPipeline, ShaderModule, TextureFormat,
+    BindGroup, BindGroupDescriptor, BindGroupEntry, BindGroupLayout, Device, RenderPipeline, ShaderModule, TextureFormat,
 };
 use crate::types::TonemapCurve;
 use crate::post_process::utils::{create_post_process_bind_group_layout, create_post_process_pipeline};

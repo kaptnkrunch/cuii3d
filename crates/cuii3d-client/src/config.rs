@@ -3,7 +3,6 @@
 //!
 //! // Rust guideline compliant 2026-02-21
 
-use std::collections::HashMap;
 use std::fs;
 use std::path::PathBuf;
 use std::str::FromStr;

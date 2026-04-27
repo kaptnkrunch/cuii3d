@@ -3,7 +3,6 @@
 //! Frame timer — state that calls L1 math.
 
 use cuii3d_math::stats::fps_avg;
-use cuii3d_math::basic;
 
 const FPS_WINDOW: usize = 60;
 

@@ -6,7 +6,7 @@
 //! Rust guideline compliant 2026-02-21
 
 use crate::game::weapons::WeaponAttachment;
-use cuii3d_render::{MapSdfScene, SdfKind, SdfLayer, SdfOp, SdfPrimitiveDef, SdfPrimitiveKind};
+use cuii3d_render::{MapSdfScene, SdfLayer, SdfOp, SdfPrimitiveDef, SdfPrimitiveKind};
 use glam::Vec3;
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};

@@ -22,8 +22,6 @@ pub trait LatticeEnvProvider {
     fn get_env_at(&self, pos: (i32, i32, i32)) -> LatticeEnvironment;
 }
 
-use cuii3d_common::Faction;
-
 pub use living_being::LivingBeing;
 use metrics::CAMetrics;
 use serde::{Deserialize, Serialize};

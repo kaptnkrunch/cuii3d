@@ -50,7 +50,7 @@ impl<V> TexturePool<V> {
 
     /// Inserts a texture into the pool, evicting LRU textures if budget is exceeded.
     pub fn insert_texture(&mut self, id: &str, tex: Arc<V>, size: u64) {
-        if let Some((old_tex, old_size)) = self.textures.insert(id.to_string(), (tex, size)) {
+        if let Some((_old_tex, old_size)) = self.textures.insert(id.to_string(), (tex, size)) {
             self.current_bytes = self.current_bytes - old_size + size;
             if let Some(pos) = self.lru_order.iter().position(|k| k == id) {
                 self.lru_order.remove(pos);

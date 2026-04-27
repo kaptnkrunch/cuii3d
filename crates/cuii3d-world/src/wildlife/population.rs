@@ -206,7 +206,7 @@ impl WildlifeManager {
         let mut i = 0;
         while i < self.active_creatures.len() {
             let species_id = self.active_creatures[i].species_id;
-            if let Some(species) = self.species_db.species.get(species_id as usize) {
+            if let Some(species) = self.species_db.species.get(species_id.0 as usize) {
                 service.update(&mut self.active_creatures[i], dt, environmental_factors, species);
             }
             i += 1;
@@ -293,10 +293,10 @@ impl FoodWeb {
     pub fn new() -> Self {
         let mut relationships = HashMap::new();
 
-        relationships.insert(1, HashSet::new());
-        relationships.insert(2, HashSet::new());
-        relationships.insert(3, [1, 2].into_iter().collect());
-        relationships.insert(4, [1, 2, 3].into_iter().collect());
+        relationships.insert(SpeciesId(1), HashSet::new());
+        relationships.insert(SpeciesId(2), HashSet::new());
+        relationships.insert(SpeciesId(3), [SpeciesId(1), SpeciesId(2)].into_iter().collect());
+        relationships.insert(SpeciesId(4), [SpeciesId(1), SpeciesId(2), SpeciesId(3)].into_iter().collect());
 
         Self { relationships }
     }

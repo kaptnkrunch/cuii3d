@@ -48,9 +48,18 @@ fn main() {
     rt.block_on(async {})
 }
 
+enum AppStatus {
+    Uninitialized,
+    Loading,
+    Ready,
+    Error(String),
+}
+
 struct AppRunner {
     window: Option<Arc<Window>>,
     app: Option<cuii3d_client::client_app::ClientApp>,
+    status: AppStatus,
+    init_rx: Option<tokio::sync::oneshot::Receiver<cuii3d_client::client_app::ClientApp>>,
     net_event_rx:
         Option<tokio::sync::mpsc::Receiver<cuii3d_net::client::tcp_client::ClientEvent>>,
     server_addr: String,
@@ -60,64 +69,72 @@ struct AppRunner {
 
 impl ApplicationHandler for AppRunner {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
-        log::info!("[Client] Application resumed - creating window...");
-        if self.window.is_none() {
-            let mut attrs = winit::window::WindowAttributes::default();
-            attrs.title = "Cuii3D v0.9.6".into();
-            attrs.inner_size = Some(winit::dpi::LogicalSize::new(1920, 1080).into());
-            attrs.resizable = true;
-            let window = Arc::new(
-                event_loop
-                    .create_window(attrs)
-                    .unwrap_or_else(|e| {
-                        log::error!("Failed to create window: {:?}", e);
-                        panic!("Fatal: {:?}", e);
-                    }),
-            );
-            self.window = Some(window.clone());
+        if !matches!(self.status, AppStatus::Uninitialized) {
+            return;
+        }
 
+        log::info!("[Client] Application resumed - starting async initialization...");
+        self.status = AppStatus::Loading;
+
+        let mut attrs = winit::window::WindowAttributes::default();
+        attrs.title = "Cuii3D v0.9.6".into();
+        attrs.inner_size = Some(winit::dpi::LogicalSize::new(1920, 1080).into());
+        attrs.resizable = true;
+        
+        let window = Arc::new(
+            event_loop
+                .create_window(attrs)
+                .unwrap_or_else(|e| {
+                    log::error!("Failed to create window: {:?}", e);
+                    panic!("Fatal: {:?}", e);
+                }),
+        );
+        self.window = Some(window.clone());
+
+        let rt_handle = self.rt_handle.clone();
+        let server_addr = self.server_addr.clone();
+        let benchmark = self.benchmark;
+
+        // Initialize ClientApp on the main thread since it contains non-Send ImGui types
+        let app = rt_handle.block_on(async {
             let config = cuii3d_render::render_loop::RenderLoopConfig::default();
             let tuning_config = std::sync::Arc::new(std::sync::Mutex::new(
-                 cuii3d_render::PostProcessTuningConfig::default(),
+                cuii3d_render::PostProcessTuningConfig::default(),
             ));
 
-             let mut app = self
-                 .rt_handle
-                  .block_on(cuii3d_client::client_app::ClientApp::new(
-                     window.clone(),
-                     config,
-                     tuning_config,
-                     self.benchmark,
-                     Box::new(cuii3d_physics::combustion::PhysicsCombustionFactory),
-                     Box::new(cuii3d_ai::nca::NeuralCAFactory),
-                      Box::new(cuii3d_assets::factory::AssetSystemFactory),
-                 ));
+            cuii3d_client::client_app::ClientApp::new(
+                window.clone(),
+                config,
+                tuning_config,
+                benchmark,
+                Box::new(cuii3d_physics::combustion::PhysicsCombustionFactory),
+                Box::new(cuii3d_ai::nca::NeuralCAFactory),
+                Box::new(cuii3d_assets::factory::AssetSystemFactory),
+            ).await
+        });
 
+        let mut app = app;
+        app.network_gui = cuii3d_client::client_app::test_gui::NetworkTestGui::new()
+            .with_server_address(&server_addr);
 
-               app.network_gui = cuii3d_client::client_app::test_gui::NetworkTestGui::new()
-                  .with_server_address(&self.server_addr);
+        app.network_gui
+            .set_command_sender(app.tcp_client.command_sender());
 
-            app.network_gui
-                .set_command_sender(app.tcp_client.command_sender());
-            self.net_event_rx = app.tcp_client.take_event_receiver();
+        let cmd_sender = app.tcp_client.command_sender();
+        let addr: std::net::SocketAddr = server_addr
+            .parse()
+            .unwrap_or_else(|_| "127.0.0.1:7777".parse().unwrap_or_else(|e| {
+                log::error!("Failed to parse default address: {:?}", e);
+                panic!("Fatal: {:?}", e);
+            }));
+        
+        let _ = cmd_sender.try_send(cuii3d_net::client::tcp_client::ClientCommand::Connect {
+            address: addr,
+            name: "Player".to_string(),
+        });
 
-            let cmd_sender = app.tcp_client.command_sender();
-            let addr: std::net::SocketAddr = self
-                .server_addr
-                .parse()
-                .unwrap_or_else(|_| "127.0.0.1:7777".parse().unwrap_or_else(|e| {
-                    log::error!("Failed to parse default address: {:?}", e);
-                    panic!("Fatal: {:?}", e);
-                 }));
-             let _ =
-                   cmd_sender.try_send(cuii3d_net::client::tcp_client::ClientCommand::Connect {
-                      address: addr,
-                      name: "Player".to_string(),
-                  });
-
-
-            self.app = Some(app);
-        }
+        self.app = Some(app);
+        self.status = AppStatus::Ready;
     }
 
     fn window_event(
@@ -140,7 +157,6 @@ impl ApplicationHandler for AppRunner {
     }
 
     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
-        // log::trace!("about_to_wait");
         if let (Some(app), Some(_window)) = (&mut self.app, &self.window) {
             if !app.is_running() {
                 event_loop.exit();
@@ -178,6 +194,8 @@ fn run_client_v2(
     let mut app_runner = AppRunner {
         window: None,
         app: None,
+        status: AppStatus::Uninitialized,
+        init_rx: None,
         net_event_rx: None,
         server_addr: server_addr.to_string(),
         rt_handle,

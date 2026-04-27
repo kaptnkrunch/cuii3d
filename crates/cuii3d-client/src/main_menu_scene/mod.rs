@@ -3,9 +3,9 @@
 //! Manages a sandboxed generative simulation used as a background for the main menu.
 //! Implements timelapsed ticking and cinematic camera transitions.
 
-use glam::{Vec3, Mat4, Quat, Vec2};
+use glam::{Vec3, Mat4, Vec2};
 use cuii3d_gateway::config::GameSettings;
-use cuii3d_gateway::world::{World, Entity};
+use cuii3d_gateway::world::World;
 use cuii3d_gateway::common::Transform;
 use std::time::{Duration, Instant};
 
@@ -13,7 +13,6 @@ pub mod mesh_utils;
 
 use crate::main_menu_scene::mesh_utils::{generate_plant_mesh, generate_terrain_mesh};
 use cuii3d_render::{RenderContext, MeshRenderer};
-use cuii3d_generative::LatticeGenerator;
 use cuii3d_world::planting::l_system::LSystem;
 use cuii3d_world::biome::BiomeGenerator;
 use cuii3d_world::planting::library::get_species_for_biome;
@@ -233,7 +232,7 @@ impl MainMenuScene {
                 
                 // Query biome for this position
                 let biome = self.biome_gen.query_biome(world_pos, 0.0);
-                let species = get_species_for_biome(biome);
+                let _species = get_species_for_biome(biome);
                 
                 // Sample ground height
                 let ground_h = cuii3d_gateway::common::terrain_math::sample_generic(world_pos, self.settings.demo_seed, 0.005, 6) * 20.0;

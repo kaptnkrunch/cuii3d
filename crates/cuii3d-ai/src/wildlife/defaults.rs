@@ -1,7 +1,11 @@
-use cuii3d_common::{Handle, wildlife_types::*};
-use cuii3d_common::wildlife_types::{Season, ModelType, SizeCategory, ActivityPattern, BiomeRequirements, BehaviorProfile, GeneticTemplate, *};
-use glam::Vec3;
+use cuii3d_common::wildlife_types::{
+    Season, ModelType, SizeCategory, ActivityPattern, BiomeRequirements, BehaviorProfile,
+    GeneticTemplate, SpeciesId, WildlifeCreatureCore, EnvironmentalFactors,
+    AnimalCategory, SpeciesProfile, TrophicLevel, SpeciesDatabase, CreatureAIState,
+};
+use cuii3d_ecs::Handle;
 use std::collections::HashMap;
+use glam::Vec3;
 
 pub fn default_season() -> Season {
     Season::Summer
@@ -39,38 +43,43 @@ pub fn default_environmental_factors() -> EnvironmentalFactors {
     EnvironmentalFactors {
         temperature: 20.0,
         humidity: 50.0,
+        biomass_density: 0.5,
+        predator_presence: 0.1,
         light_level: 1.0,
         wind_vector: [0.0; 3],
         precipitation: 0.0,
         time_of_day: 12.0,
         season: Season::Summer,
     }
-
 }
 
-pub fn create_food_web() -> FoodWeb {
+pub fn create_food_web() -> cuii3d_common::wildlife_types::FoodWeb {
+
     let mut relationships = HashMap::new();
-    relationships.insert(1, std::collections::HashSet::new());
-    relationships.insert(2, std::collections::HashSet::new());
-    relationships.insert(3, [1, 2].into_iter().collect());
-    relationships.insert(4, [1, 2, 3].into_iter().collect());
-    FoodWeb { relationships }
+    relationships.insert(SpeciesId(1), std::collections::HashSet::new());
+    relationships.insert(SpeciesId(2), std::collections::HashSet::new());
+    relationships.insert(SpeciesId(3), [SpeciesId(1), SpeciesId(2)].into_iter().collect());
+    relationships.insert(SpeciesId(4), [SpeciesId(1), SpeciesId(2), SpeciesId(3)].into_iter().collect());
+    cuii3d_common::wildlife_types::FoodWeb { relationships }
 }
 
-pub fn create_wildlife_species(id: SpeciesId, name: &str, category: AnimalCategory) -> WildlifeSpecies {
-    WildlifeSpecies {
+pub fn create_wildlife_species(id: SpeciesId, name: &str, category: AnimalCategory) -> SpeciesProfile {
+    SpeciesProfile {
         id,
-        name_hash: 0,
+        name: name.to_string(),
         category,
         trophic_level: TrophicLevel::Herbivore,
-        model_type: ModelType::Standard,
-        size_category: SizeCategory::Small,
+        base_health: 100.0,
+        base_speed: 5.0,
         speed: 5.0,
         health: 100.0,
         damage: 0.0,
         detection_range: 30.0,
         fear_radius: 15.0,
-        name: name.to_string(),
+        model_type: ModelType::Standard,
+        size_category: SizeCategory::Small,
+        activity: ActivityPattern::Diurnal,
+        biome_reqs: default_biome_requirements(),
         biome_requirements: default_biome_requirements(),
         behavior: default_behavior_profile(),
         genetics: default_genetic_template(),
@@ -111,6 +120,7 @@ pub fn default_behavior_profile() -> BehaviorProfile {
 pub fn default_genetic_template() -> GeneticTemplate {
     GeneticTemplate {
         mutation_rate: 0.05,
+        dominant_traits: 0,
         base_vitality: 100.0,
         base_stats: [100.0; 8],
         variance: 0.2,
@@ -121,7 +131,6 @@ pub fn default_genetic_template() -> GeneticTemplate {
         color_variations: vec!["default".to_string()],
         traits: Vec::new(),
     }
-
 }
 
 pub fn create_species_database() -> SpeciesDatabase {

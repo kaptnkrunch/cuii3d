@@ -12,6 +12,7 @@ name = "cuii3d-client"
 path = "src/main.rs"
 [dependencies]
 cuii3d-common = { workspace = true }
+cuii3d-math = { workspace = true }
 cuii3d-ai = { path = "../cuii3d-ai" }
 cuii3d-generative = { path = "../cuii3d-generative" }
 cuii3d-world = { path = "../cuii3d-world" }

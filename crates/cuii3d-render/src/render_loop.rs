@@ -5,7 +5,7 @@ use glam::{Vec3, Mat4};
 use winit::window::Window;
 use wgpu::{
     Device, Queue, 
-    Surface, SurfaceConfiguration, CommandEncoder, TextureView,
+    Surface, SurfaceConfiguration, TextureView,
 };
 use crate::types::{MeshLight, Frustum};
 use crate::{DegradationManager, MemoryProfiler, TexturePool};

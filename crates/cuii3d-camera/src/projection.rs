@@ -8,7 +8,6 @@
 use cuii3d_math::geometry::{
     look_at_view, perspective_projection, view_projection as math_vp, orthographic_projection,
 };
-use cuii3d_math::basic;
 use glam::{Mat4, Vec3};
 
 #[derive(Debug, Clone)]

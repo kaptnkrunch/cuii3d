@@ -3,10 +3,9 @@
 //! This module provides tools for creating "organic" and "morphable" assets using
 //! Constructive Solid Geometry (CSG) operations on SDF primitives.
 
-use cuii3d_common::sdf_types::{SdfKind, SdfLayer, SdfOp, SdfPrimitiveDef, SdfPrimitiveKind};
+use cuii3d_common::sdf_types::{SdfLayer, SdfOp, SdfPrimitiveKind};
 use cuii3d_world::sdf::scene::MapSdfScene;
 use cuii3d_world::sdf_utils::SdfUtils;
-use cuii3d_math::basic;
 use glam::Vec3;
 use rand::{Rng, SeedableRng};
 use rand::rngs::StdRng;

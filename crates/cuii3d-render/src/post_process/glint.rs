@@ -1,8 +1,7 @@
 //! Glint post-processing effect.
 //! Produces sparkling highlights on bright surfaces based on view-dependent specular glints.
 
-use std::sync::Arc;
-use wgpu::{Device, Queue, TextureView, BindGroup, BindGroupLayout, RenderPipeline, Buffer, BufferAddress};
+use wgpu::{Device, Queue, BindGroup, BindGroupLayout, RenderPipeline, Buffer, BufferAddress};
 
 #[repr(C)]
 #[derive(Debug, Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]

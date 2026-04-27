@@ -8,7 +8,6 @@ use std::time::{Duration, Instant};
 use std::thread;
 use cuii3d_gateway::world::World;
 use crate::input::{InputBridge, InputVelocitySystem};
-use crate::main_menu_scene::MainMenuScene;
 use cuii3d_world::update_thread::{WorldStateBuffer, WorldUpdateHandle};
 use cuii3d_world::snapshot::snapshot_world;
 
@@ -58,7 +57,7 @@ impl WorldSimulation {
     pub fn update(&mut self, dt: f32, tick: u32) {
         // 1. Update ECS from input
         {
-            let mut input = self.input_bridge.lock().unwrap();
+            let input = self.input_bridge.lock().unwrap();
             input.update_ecs(&mut self.world);
         }
 

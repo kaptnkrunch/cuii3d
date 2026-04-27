@@ -10,7 +10,7 @@ use super::{
     vignette::VignetteRenderer,
     glint::GlintRenderer,
 };
-use crate::post_process::utils::{create_post_process_sampler, create_post_process_bind_group_layout};
+use crate::post_process::utils::create_post_process_sampler;
 use std::sync::Arc;
 use wgpu::{
     CommandEncoder, Device, Extent3d, Queue, TextureDescriptor, TextureDimension, TextureFormat,

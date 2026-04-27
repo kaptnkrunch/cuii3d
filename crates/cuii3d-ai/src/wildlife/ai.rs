@@ -1,11 +1,9 @@
 //! Wildlife AI — Creature needs, utility-based decision making.
 
-use cuii3d_common::wildlife_types::WildlifeCreatureCore;
-use cuii3d_common::wildlife_types::{CreatureAIState, EnvironmentalFactors};
-use cuii3d_common::types::LocomotionState;
 use crate::locomotion::{ElasticOscillator, OscillatorConfig};
-use glam::Vec3;
 use std::collections::HashMap;
+use cuii3d_common::wildlife_types::{WildlifeCreatureCore, CreatureAIState, EnvironmentalFactors};
+use glam::Vec3;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Need {

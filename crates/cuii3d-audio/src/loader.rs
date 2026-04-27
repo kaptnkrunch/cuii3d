@@ -5,7 +5,6 @@
 use std::fs::File;
 use std::io::Read;
 use thiserror::Error;
-use cuii3d_math::basic;
 
 /// Errors that can occur in audio loading
 #[derive(Error, Debug)]

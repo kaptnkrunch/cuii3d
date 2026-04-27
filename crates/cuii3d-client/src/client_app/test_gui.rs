@@ -12,9 +12,7 @@ use std::net::SocketAddr;
 use std::time::Instant;
 
 use imgui;
-use cuii3d_render::Transform;
 use cuii3d_world::Entity;
-use cuii3d_world::World;
 use cuii3d_net::protocol::*;
 
 use cuii3d_net::client::tcp_client::{ClientCommand, ClientEvent};

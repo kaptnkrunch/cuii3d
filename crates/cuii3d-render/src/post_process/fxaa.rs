@@ -14,12 +14,10 @@ use std::sync::Arc;
 use crate::memory_tracker::ResourceTracker;
 use crate::post_process::utils::{create_post_process_bind_group_layout, create_post_process_pipeline, create_post_process_sampler};
 use wgpu::{
-    BindGroup, BindGroupDescriptor, BindGroupEntry, BindGroupLayout,
-    BindingType, BlendState, Color, ColorTargetState, ColorWrites,
-    CommandEncoder, Device, FragmentState, LoadOp, Operations,
-    PrimitiveState, PrimitiveTopology, Queue, RenderPassColorAttachment, RenderPassDescriptor,
-    RenderPipeline, RenderPipelineDescriptor, ShaderModule, ShaderStages, TextureFormat,
-    TextureUsages, TextureView, TextureViewDescriptor, VertexState,
+    BindGroup, BindGroupDescriptor, BindGroupEntry, BindGroupLayout, Color,
+    CommandEncoder, Device, LoadOp, Operations, Queue, RenderPassColorAttachment, RenderPassDescriptor,
+    RenderPipeline, ShaderModule, TextureFormat,
+    TextureUsages, TextureView, TextureViewDescriptor,
 };
 
 /// FXAA quality preset controlling edge search depth and thresholds.

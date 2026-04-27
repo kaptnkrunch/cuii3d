@@ -1,5 +1,5 @@
 use cuii3d_ecs::Handle;
-use cuii3d_common::asset_types::{Texture, Mesh};
+use cuii3d_common::asset_types::Mesh;
 use std::marker::PhantomData;
 
 pub fn create_handle<T>() -> Handle<T> {

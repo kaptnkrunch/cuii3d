@@ -1,9 +1,7 @@
 //! Mesh rendering system for the Cuii3D engine.
 
-use std::sync::Arc;
-use wgpu::{TextureFormat, util::DeviceExt};
+use wgpu::TextureFormat;
 use crate::render_loop::RenderContext;
-use crate::{Transform, RenderComponent};
 
 pub struct MeshRenderer {
     pipeline: wgpu::RenderPipeline,
@@ -172,7 +170,7 @@ impl MeshRenderer {
         pass.set_bind_group(0, &self.uniform_bind_group, &[]);
         pass.set_bind_group(1, &self.material_bind_group, &[]);
 
-        for (entity, state) in &world_state.entity_states {
+        for (_entity, state) in &world_state.entity_states {
             if let Some(transform) = &state.transform {
                 let (pos, rot, scale) = transform.to_components();
                 let model = glam::Mat4::from_scale_rotation_translation(scale, rot, pos);

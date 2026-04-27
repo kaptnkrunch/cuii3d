@@ -1,7 +1,5 @@
 //! Reward calculation for Lattice AI.
 
-use cuii3d_common::lattice_types::{LatticeRewardConfig, LatticeRewardEvent};
-
 #[cfg(test)]
 mod tests {
     use super::*;

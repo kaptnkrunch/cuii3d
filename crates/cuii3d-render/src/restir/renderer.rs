@@ -9,7 +9,7 @@
 //! - Unified DI/GI resampling
 //! - Color noise and disocclusion optimizations
 
-use cuii3d_common::restir::error::{Result, RestirError};
+use cuii3d_common::restir::error::Result;
 use cuii3d_common::restir::types::FrameIndex;
 use cuii3d_common::restir::types::PixelCoord;
 use cuii3d_math::restir::vec::Vec3;

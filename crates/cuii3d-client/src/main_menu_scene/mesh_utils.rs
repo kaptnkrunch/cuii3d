@@ -1,7 +1,7 @@
 //! Mesh generation utilities for the Main Menu scene.
 //! Provides helpers to convert procedural terrain and L-systems into GPU meshes.
 
-use glam::{Vec2, Vec3, Mat4, Quat};
+use glam::{Vec2, Vec3, Quat};
 use wgpu::util::DeviceExt;
 use std::sync::Arc;
 use cuii3d_render::types::{MeshVertex, Mesh};

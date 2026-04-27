@@ -1067,6 +1067,7 @@ dependencies = [
  "cuii3d-common",
  "cuii3d-gateway",
  "cuii3d-generative",
+ "cuii3d-math",
  "cuii3d-net",
  "cuii3d-physics",
  "cuii3d-profiler",

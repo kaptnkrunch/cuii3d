@@ -24,7 +24,7 @@ pub use cuii3d_world::atmosphere::{
 pub use cuii3d_world::wildlife::{
     WildlifePopulation, WildlifeManager, Territory,
 };
-pub use cuii3d_gateway::common::{WildlifeSpecies, BehaviorProfile};
+pub use cuii3d_gateway::common::{SpeciesProfile, BehaviorProfile};
 pub use cuii3d_world::{AnimalCategory, TrophicLevel};
 
 pub use cuii3d_ai::wildlife::{

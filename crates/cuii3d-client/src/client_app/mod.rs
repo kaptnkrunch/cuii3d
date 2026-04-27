@@ -24,9 +24,9 @@ use test_gui::NetworkTestGui;
 use cuii3d_profiler::Profiler;
 use crate::input::{InputBridge, InputComponent, InputVelocitySystem, MovementSettings, Velocity};
 use cuii3d_render::light_manager::LightManager;
-use cuii3d_render::{RenderComponent, Transform};
+use cuii3d_render::Transform;
 use cuii3d_world::{Entity, World};
-use cuii3d_world::update_thread::{WorldStateBuffer, WorldUpdateHandle, spawn_update_thread};
+use cuii3d_world::update_thread::{WorldStateBuffer, WorldUpdateHandle};
 use crate::game::simulation::WorldSimulation;
 use glam::{Mat4, Vec3};
  
@@ -147,7 +147,7 @@ impl ClientApp {
         let dummy_material = Arc::new(cuii3d_render::MeshMaterial::default());
 
         // Initialize Main Menu Scene and its sandbox
-        let mut config_manager = crate::config::ConfigManager::new("game.ini");
+        let config_manager = crate::config::ConfigManager::new("game.ini");
         let game_settings = config_manager.load();
         let mut main_menu_scene = MainMenuScene::new(&game_settings);
         main_menu_scene.init_sandbox(&mut world, &mut render_context, &mut mesh_renderer);
@@ -186,7 +186,7 @@ impl ClientApp {
             imgui_ctx.context_mut(),
             render_context.config.format,
         );
-        let main_menu = MainMenu::new();
+        let _main_menu = MainMenu::new();
         let display_settings = DisplaySettingsWindow::new();
         let hud = Hud::new();
         let lobby = MultiplayerLobby::new(false);
@@ -465,7 +465,7 @@ impl ClientApp {
         let _dummy_mesh = Arc::clone(&self.dummy_mesh);
         let _dummy_material = Arc::clone(&self.dummy_material);
         #[cfg(debug_assertions)]
-        let post_process_debug = Arc::clone(&self.post_process_debug);
+        let _post_process_debug = Arc::clone(&self.post_process_debug);
 
         // Render scene + post + HUD overlay in one encoder / present cycle
         let result = self.render_loop.render_frame(

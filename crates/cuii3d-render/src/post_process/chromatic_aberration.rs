@@ -1,7 +1,6 @@
 //! Chromatic Aberration — RGB channel offset effect.
 
 use glam::Vec4;
-use cuii3d_math::basic;
 
 pub struct ChromaticAberration {
     pub intensity: f32,

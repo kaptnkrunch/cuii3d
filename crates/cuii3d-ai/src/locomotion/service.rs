@@ -3,13 +3,11 @@
 //! Coordinates the update of elastic oscillators and maps them to entity velocity.
 //! Also implements the Thermal-Locomotion link.
 
-use cuii3d_common::{LocomotionState, ThermalComponent};
-use crate::locomotion::{ElasticOscillator, OscillatorConfig};
 use cuii3d_ecs::World;
 
 pub struct LocomotionService;
 
-pub fn update(world: &mut World, dt: f32) {
+pub fn update(_world: &mut World, _dt: f32) {
     // 1. Update LocomotionState based on Thermal state
     // we need to iterate over entities that have both LocomotionState and ThermalComponent
     

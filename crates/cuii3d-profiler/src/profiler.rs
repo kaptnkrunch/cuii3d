@@ -6,10 +6,8 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::time::Instant;
 
-use cuii3d_math::stats::LabelStats;
 use cuii3d_math::stats::ProfilerStats;
 use cuii3d_math::stats::stats_from_us;
-use cuii3d_math::basic;
 
 #[derive(Debug, Clone, Copy)]
 pub struct FrameTime {

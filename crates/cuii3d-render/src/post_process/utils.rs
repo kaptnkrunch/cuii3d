@@ -1,7 +1,6 @@
 //! Utilities for post-processing render passes.
 
 use wgpu::*;
-use std::sync::Arc;
 
 /// Creates a standard sampler for post-processing effects.
 ///

@@ -24,8 +24,6 @@ pub use server_ui::ServerUI;
 use cuii3d_render::Transform;
 use cuii3d_world::Entity;
 use cuii3d_world::World;
-use imgui::Context;
-use std::collections::HashMap;
 
 pub fn overlay_window<F>(ui: &imgui::Ui, name: &str, pos: [f32; 2], size: [f32; 2], bg_alpha: f32, f: F)
 where

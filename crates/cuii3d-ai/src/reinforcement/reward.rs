@@ -1,7 +1,6 @@
 //! Reward configuration for NPC reinforcement learning.
 
 use serde::{Deserialize, Serialize};
-use cuii3d_common::{LatticeRewardConfig, LatticeRewardEvent};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct NPRewardConfig {
