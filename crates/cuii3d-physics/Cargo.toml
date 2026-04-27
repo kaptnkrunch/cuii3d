@@ -1,0 +1,27 @@
+[package]
+name = "cuii3d-physics"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+cuii3d-common = { path = "../cuii3d-common" }
+cuii3d-math = { path = "../cuii3d-math" }
+cuii3d-gateway = { path = "../cuii3d-gateway" }
+cuii3d-ecs = { version = "0.9.1", path = "../cuii3d-ecs" }
+rapier3d = { version = "0.22", features = ["serde-serialize"] }
+parry3d = "0.17"
+tract-onnx = "0.21"
+glam = { workspace = true }
+log = { workspace = true }
+nalgebra = { version = "0.33" }
+rayon = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rand = "0.8"
+ogc = "0.6.0"
+[dev-dependencies]

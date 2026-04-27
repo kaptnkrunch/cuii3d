@@ -1,0 +1,21 @@
+[package]
+name = "cuii3d-ai"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+cuii3d-common = { path = "../cuii3d-common" }
+cuii3d-math = { path = "../cuii3d-math" }
+cuii3d-gateway = { path = "../cuii3d-gateway" }
+cuii3d-ecs = { path = "../cuii3d-ecs" }
+serde = { workspace = true }
+thiserror = { workspace = true }
+bincode = { workspace = true }
+glam = { workspace = true }
+dyn-clone = "1.0"
+rayon = "1.8"
+rand = "0.8"

@@ -1,0 +1,78 @@
+#!/bin/bash
+# pre-commit - Main pre-commit hook
+# Install: ln -s ../../PLANS/hooks/pre-commit .git/hooks/pre-commit
+# MANDATORY: Run before every commit
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+echo "========================================"
+echo "Cuii3D Pre-Commit Checks"
+echo "========================================"
+
+# Change to project root
+cd "$(git rev-parse --show-toplevel)"
+
+FAIL=0
+
+# 1. Cargo check
+echo ""
+echo "[1/6] Running cargo check..."
+if ! cargo check --workspace 2>&1; then
+    echo "❌ cargo check failed"
+    FAIL=1
+else
+    echo "✓ cargo check passed"
+fi
+
+# 2. DAG Layer check
+echo ""
+echo "[2/6] Running DAG layer check..."
+if ! bash "$SCRIPT_DIR/check_dag.sh"; then
+    echo "❌ DAG layer check failed"
+    FAIL=1
+else
+    echo "✓ DAG layer check passed"
+fi
+
+# 3. L1 Domain check
+echo ""
+echo "[3/5] Running L1 domain check..."
+if ! bash "$SCRIPT_DIR/check_l1_domain.sh"; then
+    echo "❌ L1 domain check failed"
+    FAIL=1
+else
+    echo "✓ L1 domain check passed"
+fi
+
+# 4. Wrapper detection
+echo ""
+echo "[4/5] Running wrapper detection..."
+if ! bash "$SCRIPT_DIR/check_wrappers.sh"; then
+    echo "❌ Wrapper detection failed"
+    FAIL=1
+else
+    echo "✓ Wrapper detection passed"
+fi
+
+# 5. MAP update check (optional but recommended)
+echo ""
+echo "[5/5] Checking MAP/ updates..."
+CHANGED_FILES=$(git diff --name-only --cached 2>/dev/null | grep -E "^MAP/" || true)
+if [ -z "$CHANGED_FILES" ] && [ -n "$(git diff --name-only 2>/dev/null | grep -E "\.rs$" || true)" ]; then
+    echo "⚠️  No MAP/ changes detected. Update MAP/ if adding new public symbols."
+fi
+
+echo ""
+echo "========================================"
+
+if [ "$FAIL" -eq 1 ]; then
+    echo "❌ PRE-COMMIT CHECKS FAILED"
+    echo "Fix issues before committing"
+    exit 1
+fi
+
+echo "✓ ALL PRE-COMMIT CHECKS PASSED"
+echo "========================================"
+exit 0

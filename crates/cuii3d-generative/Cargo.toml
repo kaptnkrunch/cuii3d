@@ -1,0 +1,17 @@
+[package]
+name = "cuii3d-generative"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+cuii3d-math = { workspace = true }
+cuii3d-common = { workspace = true }
+cuii3d-world = { path = "../cuii3d-world" }
+cuii3d-render = { path = "../cuii3d-render" }
+glam = { workspace = true }
+rand = { workspace = true }
+serde = { workspace = true }

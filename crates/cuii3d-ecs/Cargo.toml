@@ -1,0 +1,16 @@
+[package]
+name = "cuii3d-ecs"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 1
+[dependencies]
+cuii3d-common = { workspace = true }
+glam = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+hashbrown = { workspace = true }
+bytemuck = { workspace = true }

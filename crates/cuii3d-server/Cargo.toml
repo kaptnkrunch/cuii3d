@@ -1,0 +1,33 @@
+[package]
+name = "cuii3d-server"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 3
+
+[dependencies]
+cuii3d-common = { workspace = true }
+cuii3d-math = { workspace = true }
+cuii3d-ecs = { workspace = true }
+cuii3d-physics = { workspace = true }
+cuii3d-gateway = { path = "../cuii3d-gateway" }
+cuii3d-net = { path = "../cuii3d-net" }
+cuii3d-world = { path = "../cuii3d-world" }
+glam = { workspace = true }
+tokio = { workspace = true, features = ["full"] }
+bincode = { workspace = true }
+rand = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+clap = { version = "4.5", features = ["derive"] }
+env_logger = { workspace = true }
+futures = "0.3"
+bytes = "1.0"
+thiserror = { workspace = true }
+hex = "0.4"
+
+[dev-dependencies]
+tokio-test = "0.4"

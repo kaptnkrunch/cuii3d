@@ -1,0 +1,15 @@
+[package]
+name = "cuii3d-camera"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+cuii3d-math = { workspace = true }
+glam = { workspace = true }
+serde = { workspace = true }
+log = { workspace = true }
+[dev-dependencies]

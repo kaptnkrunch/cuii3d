@@ -1,0 +1,25 @@
+[package]
+name = "cuii3d-render"
+version = "0.9.1"
+edition = "2021"
+license = "MIT"
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+cuii3d-gateway = { path = "../cuii3d-gateway" }
+cuii3d-common = { path = "../cuii3d-common" }
+cuii3d-math = { path = "../cuii3d-math" }
+cuii3d-world = { path = "../cuii3d-world" }
+wgpu = "29.0.1"
+glam = { version = "0.32", features = ["serde"] }
+thiserror = "2.0"
+bytemuck = { version = "1.25", features = ["derive"] }
+log = "0.4.29"
+tokio = { version = "1.51", features = ["full"] }
+rayon = "1.11"
+pollster = "0.4.0"
+winit = { workspace = true }
+rand = { workspace = true }
+[dependencies.cuii3d-ecs]
+path = "../cuii3d-ecs"

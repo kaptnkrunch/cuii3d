@@ -1,0 +1,21 @@
+[package]
+name = "cuii3d-audio"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+rodio = { workspace = true }
+glam = { workspace = true }
+log = { workspace = true }
+thiserror = { workspace = true }
+parking_lot = "0.12"
+cpal = "0.15"
+serde = { workspace = true }
+tokio = { workspace = true, features = ["rt"] }
+hound = { workspace = true }
+cuii3d-math = { workspace = true }
+[dev-dependencies]

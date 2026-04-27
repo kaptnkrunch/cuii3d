@@ -1,0 +1,19 @@
+[package]
+name = "cuii3d-scripting"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+cuii3d-math = { path = "../cuii3d-math" }
+mlua = { version = "0.9", features = ["lua54", "vendored"] }
+log = { workspace = true }
+notify = "7"
+serde = { workspace = true }
+bincode = { workspace = true }
+glam = { workspace = true }
+cuii3d-ecs = { version = "0.9.1", path = "../cuii3d-ecs" }
+[dev-dependencies]

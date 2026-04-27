@@ -1,0 +1,12 @@
+[package]
+name = "cuii3d-common"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 0
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }

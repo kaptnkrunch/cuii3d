@@ -1,0 +1,15 @@
+[package]
+name = "cuii3d-gateway"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+cuii3d-math = { path = "../cuii3d-math" }
+cuii3d-ecs = { path = "../cuii3d-ecs" }
+cuii3d-common = { path = "../cuii3d-common" }
+glam = { workspace = true }
+serde = { workspace = true }

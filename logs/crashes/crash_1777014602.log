@@ -1,0 +1,92 @@
+═══════════════════════════════════════════════════════
+C U I I 3 D   C R A S H   L O G
+═══════════════════════════════════════════════════════
+Timestamp : 1777014601
+Thread    : main
+Message   : RefCell already borrowed
+Location  : crates/cuii3d-profiler/src/profiler.rs:98:28
+Backtrace :
+   0: cuii3d_profiler::debug::generate_crash_log
+             at ./crates/cuii3d-profiler/src/debug.rs:54:21
+   1: cuii3d_profiler::debug::install_crash_handler::{{closure}}
+             at ./crates/cuii3d-profiler/src/debug.rs:24:25
+   2: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Sync + core::marker::Send> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/alloc/src/boxed.rs:2254:9
+   3: std::panicking::panic_with_hook
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panicking.rs:833:13
+   4: std::panicking::panic_handler::{closure#0}
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panicking.rs:698:13
+   5: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/sys/backtrace.rs:182:18
+   6: __rustc::rust_begin_unwind
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panicking.rs:689:5
+   7: core::panicking::panic_fmt
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/core/src/panicking.rs:80:14
+   8: core::cell::panic_already_borrowed::do_panic::runtime
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/core/src/panic.rs:172:21
+   9: core::cell::panic_already_borrowed::do_panic
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/core/src/intrinsics/mod.rs:2447:9
+  10: core::cell::panic_already_borrowed
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/core/src/panic.rs:177:9
+  11: core::cell::RefCell<T>::borrow_mut
+             at /home/crunch/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cell.rs:1224:25
+  12: cuii3d_profiler::profiler::Profiler::record_frame
+             at ./crates/cuii3d-profiler/src/profiler.rs:98:28
+  13: cuii3d_client::client_app::ClientApp::render
+             at ./crates/cuii3d-client/src/client_app/mod.rs:485:23
+  14: <cuii3d_client::AppRunner as winit::application::ApplicationHandler>::about_to_wait
+             at ./crates/cuii3d-client/src/main.rs:155:33
+  15: winit::event_loop::dispatch_event_for_app
+             at /home/crunch/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/event_loop.rs:647:35
+  16: winit::event_loop::EventLoop<T>::run_app::{{closure}}
+             at /home/crunch/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/event_loop.rs:265:49
+  17: core::ops::function::impls::<impl core::ops::function::FnMut<A> for &mut F>::call_mut
+             at /home/crunch/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:298:21
+  18: winit::platform_impl::linux::wayland::event_loop::EventLoop<T>::single_iteration
+             at /home/crunch/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/linux/wayland/event_loop/mod.rs:515:9
+  19: winit::platform_impl::linux::wayland::event_loop::EventLoop<T>::pump_events
+             at /home/crunch/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/linux/wayland/event_loop/mod.rs:220:18
+  20: winit::platform_impl::linux::wayland::event_loop::EventLoop<T>::run_on_demand
+             at /home/crunch/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/linux/wayland/event_loop/mod.rs:190:24
+  21: winit::platform_impl::linux::EventLoop<T>::run_on_demand
+             at /home/crunch/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/linux/mod.rs:820:61
+  22: winit::platform_impl::linux::EventLoop<T>::run
+             at /home/crunch/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/linux/mod.rs:813:14
+  23: winit::event_loop::EventLoop<T>::run_app
+             at /home/crunch/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/event_loop.rs:265:25
+  24: cuii3d_client::run_client_v2
+             at ./crates/cuii3d-client/src/main.rs:188:10
+  25: cuii3d_client::main
+             at ./crates/cuii3d-client/src/main.rs:45:5
+  26: core::ops::function::FnOnce::call_once
+             at /home/crunch/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+  27: std::sys::backtrace::__rust_begin_short_backtrace
+             at /home/crunch/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18
+  28: std::rt::lang_start::{{closure}}
+             at /home/crunch/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:206:18
+  29: <&dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/core/src/ops/function.rs:287:21
+  30: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe, i32>
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panicking.rs:581:40
+  31: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe>
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panicking.rs:544:19
+  32: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe, i32>
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panic.rs:359:14
+  33: std::rt::lang_start_internal::{closure#0}
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/rt.rs:175:24
+  34: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panicking.rs:581:40
+  35: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panicking.rs:544:19
+  36: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panic.rs:359:14
+  37: std::rt::lang_start_internal
+             at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/rt.rs:171:5
+  38: std::rt::lang_start
+             at /home/crunch/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:205:5
+  39: main
+  40: <unknown>
+  41: __libc_start_main
+  42: _start
+
+═══════════════════════════════════════════════════════

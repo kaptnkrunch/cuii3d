@@ -1,0 +1,47 @@
+[package]
+name = "cuii3d-client"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 3
+[[bin]]
+name = "cuii3d-client"
+path = "src/main.rs"
+[dependencies]
+cuii3d-common = { workspace = true }
+cuii3d-ai = { path = "../cuii3d-ai" }
+cuii3d-generative = { path = "../cuii3d-generative" }
+cuii3d-world = { path = "../cuii3d-world" }
+cuii3d-physics = { path = "../cuii3d-physics" }
+cuii3d-server = { path = "../cuii3d-server" }
+cuii3d-assets = { path = "../cuii3d-assets" }
+cuii3d-render = { path = "../cuii3d-render" }
+cuii3d-profiler = { path = "../cuii3d-profiler" }
+cuii3d-net = { path = "../cuii3d-net" }
+cuii3d-gateway = { path = "../cuii3d-gateway" }
+wgpu = { workspace = true }
+winit = { workspace = true }
+glam = { workspace = true }
+log = { workspace = true }
+image = "0.25"
+libloading = "0.8"
+imgui = "0.12"
+gltf = { version = "1.4", features = ["names", "KHR_lights_punctual", "import"] }
+bytemuck = { workspace = true }
+thiserror = { workspace = true }
+base64 = "0.22"
+tokio = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+bincode = { workspace = true }
+parking_lot = { workspace = true }
+notify = { workspace = true }
+pollster = "0.4"
+dyn-clone = "1.0"
+clap = { workspace = true }
+rand = { workspace = true }
+env_logger.workspace = true
+[dev-dependencies]

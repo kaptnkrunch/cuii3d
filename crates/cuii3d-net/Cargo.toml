@@ -1,0 +1,22 @@
+[package]
+name = "cuii3d-net"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+log = { workspace = true }
+serde = { workspace = true }
+bincode.workspace = true
+thiserror = { workspace = true }
+tokio = { workspace = true }
+glam.workspace = true
+quinn = "0.11"
+zstd = "0.13"
+imgui = "0.12"
+cuii3d-ecs = { path = "../cuii3d-ecs" }
+cuii3d-math = { path = "../cuii3d-math" }
+cuii3d-common = { path = "../cuii3d-common" }

@@ -1,0 +1,27 @@
+[package]
+name = "cuii3d-assets"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[package.metadata.cuii3d]
+layer = 2
+[dependencies]
+cuii3d-common = { path = "../cuii3d-common" }
+cuii3d-math = { path = "../cuii3d-math" }
+cuii3d-gateway = { path = "../cuii3d-gateway" }
+wgpu = { workspace = true }
+log = { workspace = true }
+glam = { workspace = true }
+thiserror = "1.0"
+bytemuck = { workspace = true }
+image = "0.25"
+gltf = "1.4"
+serde = { workspace = true, features = ["derive"] }
+bincode = { workspace = true }
+naga = "29"
+zstd = "0.13"
+cuii3d-ecs = { version = "0.9.1", path = "../cuii3d-ecs" }
+[dev-dependencies]
+pollster = "0.3"
