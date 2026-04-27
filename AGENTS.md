@@ -7,7 +7,7 @@ This document defines the complete behavioral and technical constraints for all 
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **Cuii3D** (14089 symbols, 28617 relationships, 300 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
+This project is indexed by GitNexus as **cuii3d** (13364 symbols, 27895 relationships, 300 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
 
 > If any GitNexus tool warns the index is stale, run `npx gitnexus analyze` in terminal first.
 
@@ -30,10 +30,10 @@ This project is indexed by GitNexus as **Cuii3D** (14089 symbols, 28617 relation
 
 | Resource | Use for |
 |----------|---------|
-| `gitnexus://repo/Cuii3D/context` | Codebase overview, check index freshness |
-| `gitnexus://repo/Cuii3D/clusters` | All functional areas |
-| `gitnexus://repo/Cuii3D/processes` | All execution flows |
-| `gitnexus://repo/Cuii3D/process/{name}` | Step-by-step execution trace |
+| `gitnexus://repo/cuii3d/context` | Codebase overview, check index freshness |
+| `gitnexus://repo/cuii3d/clusters` | All functional areas |
+| `gitnexus://repo/cuii3d/processes` | All execution flows |
+| `gitnexus://repo/cuii3d/process/{name}` | Step-by-step execution trace |
 
 ## CLI
 
@@ -125,7 +125,7 @@ If keywords match multiple templates or unclear:
 ┌─────────────────────────────────────────────────────────────────┐
 │ L3: Application (Orchestration)                                 │
 │   Crates: client, server, editor                                │
-│   Access: L2 Gateway only                                       │
+│   Access: L0, L1, L2 directly                                    │
 ├─────────────────────────────────────────────────────────────────┤
 │ L2: Services (Coordination)                                     │
 │   Crates: world, physics, ai, net, audio                        │
@@ -158,7 +158,7 @@ If keywords match multiple templates or unclear:
 - Use L1 for complex math primitives.
 
 ### L3: Application
-- **Gateway Required**: All L0/L1 access via `cuii3d-gateway`.
+- Can directly access L0, L1, L2 (lower layers only).
 
 ---
 
@@ -302,10 +302,10 @@ bash PLANS/hooks/check_wrappers.sh # Wrapper detection
 
 | Pattern | Example | Fix |
 |---------|---------|-----|
-| L3 → L0 direct | `use cuii3d_common::*` | Use Gateway |
 | L1 domain | `Player` in math | Move to L2 |
 | Wrapper | `fn add(a,b){a+b}` | Use operator |
 | Circular | A→B→A | Break cycle |
+| L2/L1/L0 → L3 | `use cuii3d_client` in common | Remove dep |
 
 ---
 

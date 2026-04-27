@@ -14,7 +14,7 @@ pub use factory::*;
 
 use cuii3d_common::MapSdfScene;
 
-use cuii3d_common::combustion_types::CombustionInterface;
+use cuii3d_common::combustion_types::{CombustionInterface, WeatherFactors};
 use cuii3d_math::spatial::TreeNSearch;
 use cuii3d_math::physics::combustion::*;
 use crate::traits::Stepper;
@@ -143,10 +143,10 @@ impl CombustionInterface for CombustionSolver {
     fn populate_fuel_from_sdf(&mut self, scene: &MapSdfScene) {
         populate_fuel_from_sdf(self, scene);
     }
-    
-    fn step(&mut self, dt: f32) {
-        self.step(dt, None);
+    fn step(&mut self, dt: f32, weather: Option<&WeatherFactors>) {
+        self.step(dt, weather);
     }
+
     
     fn get_temperature_at(&self, world_pos: [f32; 3]) -> f32 {
         self.get_temperature_at(world_pos)
@@ -174,15 +174,7 @@ impl CombustionInterface for CombustionSolver {
 }
 
 
-/// Factors influencing combustion based on current weather conditions.
-pub struct WeatherFactors {
-    /// Precipitation amount (0.0 = no rain, 1.0 = heavy rain).
-    pub precipitation: f32,
-    /// Relative humidity percentage (0-100).
-    pub humidity: f32,
-    /// Wind velocity vector.
-    pub wind: Vec3,
-}
+
 
 impl Stepper for CombustionSolver {
     fn step(&mut self, dt: f32) {
@@ -911,7 +903,7 @@ mod tests {
         let weather = WeatherFactors {
             precipitation: 1.0, // Heavy rain
             humidity: 50.0,
-            wind: Vec3::ZERO,
+            wind: [0.0; 3],
         };
 
         let initial_temp = solver.cells[0].temperature;
@@ -928,7 +920,7 @@ mod tests {
         let weather = WeatherFactors {
             precipitation: 0.0,
             humidity: 100.0, // Max humidity
-            wind: Vec3::ZERO,
+            wind: [0.0; 3],
         };
 
         solver.step(0.1, Some(&weather));

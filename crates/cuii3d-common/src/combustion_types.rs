@@ -5,8 +5,18 @@
 
 use crate::sdf_types::MapSdfScene;
 
+/// Factors influencing combustion based on current weather conditions.
+pub struct WeatherFactors {
+    /// Precipitation amount (0.0 = no rain, 1.0 = heavy rain).
+    pub precipitation: f32,
+    /// Relative humidity percentage (0-100).
+    pub humidity: f32,
+    /// Wind velocity vector [x, y, z].
+    pub wind: [f32; 3],
+}
+
 pub trait CombustionInterface: Send + Sync {
-    fn step(&mut self, dt: f32);
+    fn step(&mut self, dt: f32, weather: Option<&WeatherFactors>);
     fn get_temperature_at(&self, world_pos: [f32; 3]) -> f32;
     fn grid_size(&self) -> [usize; 3];
     fn get_index(&self, x: usize, y: usize, z: usize) -> usize;
